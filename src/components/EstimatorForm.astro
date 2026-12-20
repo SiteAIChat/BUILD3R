@@ -206,6 +206,7 @@ const initialPreview = calculateEstimate({
 </div>
 
 <script>
+  import { formAttribution } from "../lib/form-attribution";
   // Estimator client-side logic
   const basePrice: Record<string, number> = { ai_jumpstart: 6000, automation: 8000, mvp: 15000, commerce: 7000 };
   const complexityFactor: Record<string, number> = { low: 1.0, mid: 1.4, high: 1.9 };
@@ -333,6 +334,7 @@ const initialPreview = calculateEstimate({
             estimate_timeline: timelineText,
           },
           idempotency_key: idempotencyKey,
+          utm: formAttribution(window.location.href),
         }),
       });
 
