@@ -51,6 +51,10 @@ const localBusinessLd = {
     <link rel="icon" type="image/png" href="/favicon.png" />
     <slot name="head" />
     <script src="https://siteai-backend.paragon-it-solutions.workers.dev/overlay/siteai-overlay.js"></script>
+    <script>
+      import { formAttribution } from "../lib/form-attribution";
+      formAttribution(window.location.href);
+    </script>
   </head>
   <body class="bg-ink-50 text-ink-900 antialiased">
     <JsonLd data={localBusinessLd} />
